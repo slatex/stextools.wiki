@@ -4,7 +4,11 @@
 This wiki documents details and usage.
 
 ## Tools 
-* [snify](snify) for large-scale term reference annotations
+* [`snify`](snify) for large-scale term reference annotations
+* [`clone-groups`](clone-groups) for mass-cloning archives (using ssh, not https)
+* [`update-dependencies`](update-dependencies) for updating archive dependencies (in `MANIFEST.MF`)
+* [`cycle-finder`](cycle-finder) for finding import cycles
+
 
 
 ## Installation
@@ -24,12 +28,18 @@ pipx install git+https://github.com/slatex/stextools.git
 This should install the `stextools` command line tool.
 You can try it out by running `stextools --help`.
 
-You can update `stextools` by running
+You can **update** `stextools` with
 ```bash
 pipx upgrade stextools
 ```
 
-### Using `pip` (for developers/library users)
+You can **uninstall** `stextools
+```bash
+pipx uninstall stextools
+```
+
+
+### Using `pip` (also provides `stextools` library, required for certain experimental features)
 You can also install `stextools` using `pip`.
 ```bash
 git clone https://github.com/jfschaefer/stextools.git
