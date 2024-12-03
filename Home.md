@@ -33,7 +33,7 @@ You can **update** `stextools` with
 pipx upgrade stextools
 ```
 
-You can **uninstall** `stextools
+You can **uninstall** `stextools`
 ```bash
 pipx uninstall stextools
 ```
