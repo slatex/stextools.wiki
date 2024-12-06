@@ -57,6 +57,11 @@ The list if all commands in `snify` can be invoked at any time by typing `h` to 
 * **`[l]`**`ookup a symbol` Lookup a symbol for annotation.
     This is helpful if the correct symbol is not in the suggestions.
     It requires [https://junegunn.github.io/fzf/](`fzf`) for fuzzy search (if `fzf` is not available, installation instructions will be displayed).
+* **`[x𝑖]`**` explain 𝑖` Provides more information about suggested symbol no. 𝑖.
+    At the moment, this is restricted to explaining why it was suggested, i.e. where a matching verbalization was found.
+    This may be useful if a symbol is suggested due to a wrong annotation in a different file.
+    In the future, we plan to also explain how the symbol was imported (if it is in the current scope as indicated by the green checkmark).
+    This could help with "trimming the import tree" if a symbol is unexpectedly in scope.
 
 ### Selection modification
 
@@ -100,6 +105,9 @@ as usual.
 
 ### Viewing and editing files
 
+
+* **`[r]`**`eplace` Asks you to enter a new string that should replace the selected range of the document.
+    This is useful to fix typos or poor wording. For more powerful editing capabilities, you should consider **`[e]`**.
 * **`[v]`**`iew file` Snify displays the current file in the pager.
 * **`[v𝑖]`**` view document for 𝑖` Displays the document that introduces symbol no. 𝑖.
 * **`[e]`**`dit file` Opens the current file in an editor. The editor can be specified in the [config file](#other-configuration-option).
