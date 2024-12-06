@@ -37,26 +37,78 @@ The next section gives a more detailed overview of the available commands.
 ## Commands
 The list if all commands in `snify` can be invoked at any time by typing `h` to the prompt. We give more details below. 
 
-### Main commands:
-* `[s]kip once` - this is useful, if you do not want to annotate (but there might be occurrences of the word later in the file that should be) or cannot make up your mind yet whether this should be annotated in the future (so you cannot use `S` yet). 
-* `[S]kip always (in this file)` - this is useful, if you are sure that (in the current context, i.e. in this file) you never want to annotate  this word. `snify` keeps a list of "skipped words" in a TeX comment (`% srskip`) at the end of the file. 
-* [SS]kip stem (i.e. all words with the same stem) in this file forever - Adds the stem of the selected word to the `% srskip` comments of this file.
-* `[i]gnore this word forever` - this is useful, if you are sure you never never never want to annotate this word. This includes all the tiny stop words like "and", "or", and "not", but also any other word you are sure has no technical meaning for you. `snify` keeps a word list in `<home>/.config/stextools/srify_ignore`. 
-* `[p]revious token` - Extends the selection to include the previous token.
-* `[n]ext token` - Extends the selection to include the next token.
-* `[i] annotate with i` - Annotates the current selection with option number *i*
-* `[l]ookup a symbol` - Look up a symbol for annotation. This is useful, if we want to annotate a 
-* `[v]iew file` - Show the current file in the pager
-* `[vi] view document for i` - Displays the document that introduces symbol number i
+### High-level commands
 
-### Other commands:
-* `[r]eplace this word` - Replace the selected word with a different one.
-* `[R]escan`- Rescans all of MathHub
-* `[u]ndo the last change to the file`
-* `[uu] redo ("undo undo")` - Redoes the most recently undone modification
-* `[X] exit this file` - and continue with the next one in the session. 
-* `[q]uit the program` - and possibly save a session that can be continued in the next one. 
-* `[vi] view the document of the i-th symbol suggestion` 
+* **`[h]`**`elp` Displays a command overview similar to this one.
+* **`[q]`**`uit` Quits the program.
+    You will get asked if you want to resume the session at a later point.
+    This will save the current state of your annotation progress.
+    Next time you start `snify`, you will get asked if you want to resume an existing session.
+* **`[X]`**` Exit file` Stops annotating the file and and continues with the next one.
+* **`[u]`**`ndo` Undoes the most recent modification.
+* **`[uu]`**` redo ("undo undo")` Redoes the most recently undone modification.
+* **`[R]`**`escan` Rescans all of MathHub. If files have changed, it will process them to update the verbalization database.
+   This might be useful if you do a `git pull` during a `snify` session (whenever you start `snify`, it will do an automatic rescan).
+
+### Annotation commands
+
+* **`[𝑖]`**` annotate with 𝑖` Annotates the current selection with option number 𝑖.
+  If the symbol is not in scope, a dialog will pop-up with different import options.
+* **`[l]`**`ookup a symbol` Lookup a symbol for annotation.
+    This is helpful if the correct symbol is not in the suggestions.
+    It requires [https://junegunn.github.io/fzf/](`fzf`) for fuzzy search (if `fzf` is not available, installation instructions will be displayed).
+
+### Selection modification
+
+Sometimes, the selected range in the document is not precisely what you had in mind.
+The following commands can modify the selected range.
+
+* **`[p]`**`revious token should be included` Extends the selection to include the previous token.
+* **`[P]`**` exclude first selected token` Opposite of **`[p]`**. Excludes the first token from the selection.
+* **`[n]`**`ext token should be included` Extends the selection to include the next token.
+* **`[N]`**` exclude last selected token` Opposite of [n]. Excludes the last token from the selection.
+
+### Skipping
+
+* **`[s]`**`kip once` Skips the current selection and continues with the next possible annotation.
+* **`[s!]`**`kip until end of file` `snify` will not propose any occurrences of the selected phrase in this file anymore (until the end of the session).
+* **`[s!!]`**`kip until end of session` `snify` will not propose any occurrences of the selected phrase in this session.
+* **`[i]`**`gnore the selected word forever` The word gets put into the (language-specific) ignore list and will never be proposed for annotation again, unless removed from that list.
+    This is useful, if you are sure you never never never want to annotate this word.
+    This includes all the tiny stop words like "and", "or", and "not", but also any other word you are sure has no technical meaning for you.
+    You can find the ignore list at `~/.config/stextools/srify_ignore.*.txt`.
+* **`[S]`**`kip word in this file forever` `snify` will never propose the word again in the current context, i.e. in this file.
+    The end of a file contains a comment starting with `% srskip` that lists all words that should be skipped by `snify`.
+* **`[SS]`**`kip stem (i.e. all words with the same stem) in this file forever`
+    Like **`[S]`**, but `snify` will also skip other forms of the word.
+    For example, if you apply it to the word *documents*, `snify` will also not propose `document` or `documenting` or `documentation` for annotation.
+
+
+### Focussing
+
+The idea of focussing in `snify` is to reduce the mental overhead of seeing a different
+list of candidate symbols for every annotation.
+By focussing on a particular word (or rather, word stem), `snify` will effectively
+fix the list of candidate symbols and ignore all other words.
+Afterwards, `snify` will go back to the place where you started focussing and continue
+as usual.
+
+* **`[f]`**`ocus on stem` `snify` will focus on the word stem until the end of the file.
+* **`[f!]`**`ocus on stem in all remaining files` `snify` will focus on the word stem for all remaining files in the session.
+* **`[f!!]`**`ocus on stem in all files` `snify` will focus on the word stem in all files in MathHub.
+
+
+### Viewing and editing files
+
+* **`[v]`**`iew file` Snify displays the current file in the pager.
+* **`[v𝑖]`**` view document for 𝑖` Displays the document that introduces symbol no. 𝑖.
+* **`[e]`**`dit file` Opens the current file in an editor. The editor can be specified in the [config file](#other-configuration-option).
+    If no editor is specified, `snify` will use the `EDITOR` environment variable, and defaults to `nano`.
+* **`[e𝑖]`**` edit document for 𝑖` Opens the document that introduces symbol no. 𝑖 in an editor (as **`[e]`**).
+* **`[ee]`**`dit file with editor 2` Like **`[e]`**, but using editor 2 from the [config file](#other-configuration-option).
+    A typical setup is to use a command line editor (`vim`/`emacs`/`nano`/...) a editor 1,
+    and VSCode with the sTeX plugin as editor 2.
+* **`[ee𝑖]`**` edit document for 𝑖 with editor 2` Like **`[e𝑖]`**, but with editor 2.
 
 
 ## Configuration and command line options
