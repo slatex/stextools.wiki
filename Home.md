@@ -8,6 +8,7 @@ This wiki documents details and usage.
 * [`clone-groups`](clone-groups) for mass-cloning archives (using ssh, not https)
 * [`update-dependencies`](update-dependencies) for updating archive dependencies (in `MANIFEST.MF`)
 * [`cycle-finder`](cycle-finder) for finding import cycles
+* `version` prints the version of `stextools`
 
 
 
