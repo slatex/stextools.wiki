@@ -6,8 +6,8 @@ This wiki documents details and usage.
 ## Tools 
 * [`snify`](snify) for large-scale term reference annotations
 * [`clone-groups`](clone-groups) for mass-cloning archives (using ssh, not https)
-* [`update-dependencies`](update-dependencies) for updating archive dependencies (in `MANIFEST.MF`)
-* [`cycle-finder`](cycle-finder) for finding import cycles
+* [`update-dependencies`](update-dependencies) for updating archive dependencies (in `MANIFEST.MF`) **(does not exist in newest version)**
+* [`cycle-finder`](cycle-finder) for finding import cycles **(does not exist in newest version)**
 * `version` prints the version of `stextools`
 
 

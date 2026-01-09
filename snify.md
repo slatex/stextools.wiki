@@ -1,5 +1,7 @@
 # `snify`
 
+**Note: This page is outdated and describes an older version of snify. The basic idea is the same, but details have changed.**
+
 `snify` has an shell-based interface like an old `ispell` and just steps through a set of
 sTeX files and suggests term reference annotations based on the verbalizations in the
 SMGloM. The user can select annotations by number, and `snify` inserts the appropriate
