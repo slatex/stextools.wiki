@@ -146,7 +146,7 @@ You can also combine `--filter` and `--ignore`:
 stextools snify --filter 'smglom/*' --ignore 'smglom/experimental' path/to/file.tex
 ```
 
-To make these settings permanent, you can add them to your `~/.config/stextools/config` file:
+To make these settings permanent, you can add them to your `~/.config/stextools/config.ini` file:
 ```ini
 [stextools.snify]
 filter = smglom/*
@@ -154,7 +154,7 @@ ignore = smglom/experimental
 ```
 
 ### Other configuration options
-You can also set the following options in your `~/.config/stextools/config` file:
+You can also set the following options in your `~/.config/stextools/config.ini` file:
 ```ini
 [stextools.snify]
 # number of lines to show before and after the current line
